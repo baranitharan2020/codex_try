@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finance Compass (Age 27)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Finance Compass</h1>
+      <p>Simple personal finance planner designed for a 27-year-old professional.</p>
+    </header>
+
+    <section class="card grid-2">
+      <div>
+        <h2>Monthly Income</h2>
+        <label for="income">Net income ($)</label>
+        <input id="income" type="number" min="0" step="50" placeholder="e.g., 3800" />
+      </div>
+      <div>
+        <h2>Recommended Split</h2>
+        <p class="hint">50/30/20 baseline with focused savings for emergencies and retirement.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Budget Planner</h2>
+      <div class="budget-grid">
+        <label>Needs ($)<input id="needs" type="number" min="0" step="10" /></label>
+        <label>Wants ($)<input id="wants" type="number" min="0" step="10" /></label>
+        <label>Savings / Debt ($)<input id="savings" type="number" min="0" step="10" /></label>
+      </div>
+      <div class="actions">
+        <button id="recommendBtn" type="button">Auto-fill recommendation</button>
+        <button id="saveBtn" type="button">Save plan</button>
+        <button id="resetBtn" type="button" class="ghost">Reset</button>
+      </div>
+      <p id="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card">
+      <h2>Monthly Spending Items</h2>
+      <p class="hint">Add what you spend money on every month and the amount for each item.</p>
+      <div id="spendingList" class="spending-list"></div>
+      <div class="actions">
+        <button id="addSpendingBtn" type="button">+ Add spending item</button>
+      </div>
+      <p id="spendingTotal">Total entered spending: $0</p>
+    </section>
+
+    <section class="card grid-3">
+      <article>
+        <h3>Emergency Fund</h3>
+        <label for="emergencyGoal">Target months of expenses</label>
+        <input id="emergencyGoal" type="number" min="1" max="12" step="1" value="6" />
+        <p id="emergencyResult">—</p>
+      </article>
+      <article>
+        <h3>Retirement Check</h3>
+        <label for="retirementRate">Retirement contribution (%)</label>
+        <input id="retirementRate" type="number" min="0" max="50" step="1" value="15" />
+        <p id="retirementResult">—</p>
+      </article>
+      <article>
+        <h3>Debt Payoff Focus</h3>
+        <label for="debtPayment">Extra debt payment ($/month)</label>
+        <input id="debtPayment" type="number" min="0" step="10" value="0" />
+        <p id="debtResult">—</p>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>Monthly Snapshot</h2>
+      <ul id="snapshot"></ul>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

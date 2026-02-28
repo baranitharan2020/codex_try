@@ -1,0 +1,106 @@
+:root {
+  --bg: #f4f7ff;
+  --card: #ffffff;
+  --text: #1e2433;
+  --muted: #55617a;
+  --accent: #2d63ff;
+  --accent-2: #1f47ba;
+  --ok: #157347;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: var(--text);
+  background: linear-gradient(180deg, #eef3ff 0%, var(--bg) 60%);
+}
+
+.app {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+
+h1 { margin-bottom: 0.2rem; }
+header p { color: var(--muted); margin-top: 0; }
+
+.card {
+  background: var(--card);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(32, 59, 128, 0.08);
+  padding: 1rem;
+  margin: 1rem 0;
+}
+
+.grid-2 { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.grid-3 { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+
+.budget-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+label { display: flex; flex-direction: column; gap: 0.3rem; font-weight: 600; }
+input {
+  border: 1px solid #c9d5f0;
+  border-radius: 8px;
+  padding: 0.65rem;
+  font-size: 1rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+button {
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  padding: 0.65rem 0.95rem;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:hover { background: var(--accent-2); }
+button.ghost {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.spending-list {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.spending-row {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr auto;
+  gap: 0.5rem;
+}
+
+#status { min-height: 1.3rem; color: var(--ok); font-weight: 700; }
+.hint { color: var(--muted); }
+
+#snapshot {
+  margin: 0;
+  padding-left: 1.2rem;
+  line-height: 1.8;
+}
+
+#spendingTotal {
+  font-weight: 700;
+  color: var(--text);
+  margin: 0.8rem 0 0;
+}
+
+@media (max-width: 720px) {
+  .spending-row {
+    grid-template-columns: 1fr;
+  }
+}
